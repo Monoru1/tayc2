@@ -1,0 +1,2 @@
+import type { Album } from '@/lib/albums'
+export function AlbumCard({album}:{album:Album}){return <a data-hover href={'#'+album.id} className="group relative h-24 min-w-[180px] overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] p-3"><img src={album.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45 transition group-hover:scale-110 group-hover:opacity-70"/><div className="relative z-10"><p className="mono text-[9px] tracking-[.35em] text-white/40">{album.year}</p><p className="serif text-xl italic">{album.title}</p></div></a>}

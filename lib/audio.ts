@@ -1,0 +1,9 @@
+'use client'
+let ctx:AudioContext|null=null;let gain:GainNode|null=null;let timer:ReturnType<typeof setTimeout>|null=null;let on=false;let dronesStarted=false
+function init(){if(typeof window==='undefined')return null;const C=window.AudioContext||(window as typeof window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;if(!C)return null;if(!ctx)ctx=new C();if(!gain){gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}return ctx}
+function drones(c:AudioContext,g:GainNode){if(dronesStarted)return;[55,82.5,110,165,220,330].forEach((f,i)=>{const o=c.createOscillator(),n=c.createGain(),fl=c.createBiquadFilter();o.type='sine';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=480+i*60;n.gain.value=[.04,.03,.02,.014,.009,.005][i];o.connect(fl);fl.connect(n);n.connect(g);o.start()});dronesStarted=true}
+function beat(){if(!ctx||!gain||!on)return;const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(92,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(20,ctx.currentTime+.24);g.gain.setValueAtTime(.05,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.24);o.connect(g);g.connect(gain);o.start();o.stop(ctx.currentTime+.25);timer=setTimeout(beat,1180+Math.random()*260)}
+export function startAudio(){const c=init();if(!c||!gain)return;if(c.state==='suspended')void c.resume();drones(c,gain);on=true;gain.gain.linearRampToValueAtTime(.13,c.currentTime+1.2);beat()}
+export function stopAudio(){if(!ctx||!gain)return;on=false;gain.gain.linearRampToValueAtTime(0,ctx.currentTime+.45);if(timer)clearTimeout(timer)}
+export function climaxAudio(){if(ctx&&gain&&on)gain.gain.linearRampToValueAtTime(.25,ctx.currentTime+2.2)}
+export function fadeFinal(){if(ctx&&gain&&on)gain.gain.linearRampToValueAtTime(.03,ctx.currentTime+5)}

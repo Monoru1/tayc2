@@ -1,0 +1,2 @@
+import { youtubeEmbed } from '@/lib/media'
+export function AlbumVideoEmbed({id}:{id?:string}){if(!id)return null;return <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl"><iframe className="aspect-video w-full" src={youtubeEmbed(id)} title="clip officiel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen/></div>}
